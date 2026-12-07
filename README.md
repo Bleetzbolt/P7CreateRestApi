@@ -1,39 +1,107 @@
-# DotNetEnglishP7
-Student repo for Project 7 of the Back-end developer: .NET path
+# P7CreateRestApi
 
-The project requires the creation of a database using the Entity Framework Code-First approach. 
+API REST développée avec ASP.NET Core dans le cadre du Projet 7 du parcours Développeur Back-end .NET. La base de données SQL Server est créée avec l'approche Code-First d'Entity Framework Core, et l'accès à l'API est sécurisé par une authentification JWT basée sur Microsoft Identity.
 
-Create the entities as outlined in the PDF linked in the Project 7 Course details. Then use Entity Framework's Code-First approach to create the database and all tables required. 
+## Table des matières
 
-In order for the database to be correctly created, you must meet the prerequisites below and change the connection strings to point to the MSSQL Server running on you your local PC.
+* Fonctionnalités
+* Prérequis
+* Installation
+* Configuration de la base de données
+* Lancement
+* Authentification et autorisation
+* Tests
+* Structure du projet
+* Technologies utilisées
+* Auteur
 
-**Prerequisites**: MSSQL Developer 2019 or Express 2019 has been installed along with Microsoft SQL Server Management Studio (SSMS).
+### Fonctionnalités
+Création de la base de données et des tables à partir des entités (Entity Framework Core, Code-First)
+Endpoints REST pour [décrire les ressources gérées : ex. Bids, Trades, Users...]
+Authentification par jeton JWT
+Gestion des utilisateurs et des rôles avec Microsoft Identity
+Tests automatisés dans un projet dédié
+### Prérequis
+Visual Studio 2022 (ou version ultérieure) avec la charge de travail ASP.NET et développement web
+.NET SDK [version utilisée par le projet, ex. 8.0]
+SQL Server Developer ou Express 2019
+SQL Server Management Studio (SSMS)
 
-MSSQL: https://www.microsoft.com/en-us/sql-server/sql-server-downloads
+Des versions antérieures de SQL Server devraient fonctionner, mais n'ont pas été testées. Le projet est prévu pour SQL Server (pas pour un autre type de base de données).
 
-SSMS: https://docs.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16
+### Installation
+Clone le dépôt :
+bash
+git clone https://github.com/Bleetzbolt/P7CreateRestApi.git
+Ouvre la solution P7CreateRestApi.sln dans Visual Studio.
+Restaure les packages NuGet (automatique à l'ouverture, ou clic droit sur la solution → Restaurer les packages NuGet).
+Configuration de la base de données
 
-*Note: earlier versions of MSSQL Server should work fine, but have not been tested.
+Dans le projet P7CreateRestApi, ouvre le fichier appsettings.json et adapte la chaîne de connexion à ton serveur SQL local :
 
-*In the P7CreateRestApi project, open the appsettings.json file.*
+json
+"ConnectionStrings": {
+  "DefaultConnection": "Server=.;Database=NOM_DE_TA_BASE;Trusted_Connection=True;MultipleActiveResultSets=true"
+}
+SQL Server avec instance par défaut : Server=.
+SQL Server Express : Server=.\\SQLEXPRESS
 
-You will see the ConnectionStrings section which defines the connection strings for the database used in this application.
+En cas de problème de connexion, vérifie d'abord que tu peux te connecter depuis SSMS avec l'authentification Windows.
 
-      "ConnectionStrings":
-      {
-        "DefaultConnection": "Server=.;Database=YOUR DATABASE NAME;Trusted_Connection=True;MultipleActiveResultSets=true"
-      }
+Crée ensuite la base de données et les tables avec les migrations :
 
-There are different versions of MSSQL (please use MSSQL for this project and not another database) and when setting up the database server, there are different options that will change the configuration, so the connection strings defined may not work.
+powershell
+Dans la Console du Gestionnaire de package (Outils → Gestionnaire de package NuGet)
+Update-Database
 
-The connection strings defined in the project are setup for MSSQL Server Standard 2019. The installation has not created an instance name, so the server is just referred to as "." which means the default instance of MSSQL server running on the current machine. The built in Windows user which should be setup in MSSQL server by default during installation.
+Si le projet ne contient pas encore de migration, crée-en une d'abord avec Add-Migration InitialCreate.
 
-If you have installed MSSQL Express, the value to use for Server is most likely .\SQLEXPRESS, so for example, your database  connection string would be: -
+### Lancement
+Clic droit sur le projet P7CreateRestApi → Définir comme projet de démarrage.
+Lance l'application avec F5 (avec débogage) ou Ctrl + F5 (sans débogage).
+[Si Swagger est activé : ouvre https://localhost:[port]/swagger pour tester les endpoints.]
 
-    "DefaultConnection": "Server=.\SQLEXPRESS;Database=YOUR DATABASE NAME;Trusted_Connection=True;MultipleActiveResultSets=true"
+### Authentification et autorisation
 
+L'API utilise des jetons JWT et Microsoft Identity.
 
-You will need to implement **JWT Authentication** and **Authorization** using **Microsoft Identity**. 
+[Crée un utilisateur via l'endpoint d'inscription : POST /...]
+[Connecte-toi via POST /... pour obtenir un jeton.]
+Ajoute le jeton dans l'en-tête de tes requêtes :
+Authorization: Bearer <ton_jeton>
 
-If you have trouble connecting, first try to connection using Microsoft SQL Server Management Studio (make sure authentication type  is "Windows Authentication"), or refer to https://sqlserver-help.com/2011/06/19/help-whats-my-sql-server-name/.
-If you still have trouble, please ask your mentor for assistance.
+[Précise les rôles existants (ex. Admin, User) et les endpoints qui leur sont réservés.]
+
+### Tests
+
+Les tests se trouvent dans le projet P7CreateRestApi.test. Pour les lancer :
+
+Dans Visual Studio : Test → Explorateur de tests → Exécuter tous les tests
+Ou en ligne de commande :
+bash
+dotnet test
+Structure du projet
+P7CreateRestApi/
+
+├── P7CreateRestApi.sln
+
+├── P7CreateRestApi/   -Projet API (contrôleurs, entités, configuration)
+
+│   └── appsettings.json
+
+├── P7CreateRestApi.test/      -Projet de tests
+
+├── .gitignore
+
+└── README.md
+
+### Technologies utilisées
+* C# / ASP.NET Core
+* Entity Framework Core (Code-First)
+* SQL Server
+* Microsoft Identity
+* JWT (JSON Web Token)
+
+### Auteur
+Bleetzbolt – @Bleetzbolt 
+(Rédigé avec l'aide de Claude.)
