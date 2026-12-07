@@ -1,0 +1,15 @@
+2026-11-30 06:53:06.350 +01:00 [INF] Bid add with Id N°24
+2026-11-30 07:03:43.588 +01:00 [WRN] HTTP 400 - Bad Request : POST /api/Bids
+2026-11-30 07:06:58.854 +01:00 [INF] Bid add with Id N°25
+2026-11-30 07:10:33.894 +01:00 [WRN] HTTP 401 - Unauthorized : DELETE /api/Bids/22
+2026-11-30 07:16:30.774 +01:00 [WRN] Bid with Id N°5000 NotFound
+2026-11-30 07:23:44.148 +01:00 [WRN] Bid with Id N°256 NotFound
+2026-11-30 07:30:06.324 +01:00 [WRN] Attempt to update Bid with Id N°250 by System.Security.Claims.ClaimsPrincipal NotFound
+2026-11-30 07:33:36.882 +01:00 [WRN] Attempt to update Bid with Id N°256 by null NotFound
+2026-11-30 07:35:21.912 +01:00 [WRN] Attempt to update Bid with Id N°2548 by admin@test.fr NotFound
+2026-11-30 07:37:50.745 +01:00 [WRN] Attempt to update Bid with Id N°520 by inconnu NotFound
+2026-11-30 09:03:38.568 +01:00 [WRN] Attempt to read Bid with Id N°100 by Anonyme NotFound
+2026-11-30 10:27:40.932 +01:00 [WRN] HTTP 401 - Unauthorized : POST /api/Bids
+2026-11-30 10:31:05.355 +01:00 [INF] HTTP 201 - Bid 26 created by admin@test.fr
+2026-11-30 18:06:10.089 +01:00 [WRN] HTTP 401 - Unauthorized : POST /api/Bids
+2026-11-30 18:07:05.708 +01:00 [INF] HTTP 201 - Bid 27 created by admin@test.fr

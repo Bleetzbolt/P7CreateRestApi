@@ -1,0 +1,4 @@
+2026-11-29 09:43:09.542 +01:00 [WRN] User validation failed: DuplicateUserName.
+2026-11-29 09:43:36.741 +01:00 [INF] Ajout de Bid d'Id N°
+2026-11-29 09:44:44.885 +01:00 [WRN] User validation failed: DuplicateUserName.
+2026-11-29 09:44:58.128 +01:00 [INF] Ajout de Bid d'Id N°23

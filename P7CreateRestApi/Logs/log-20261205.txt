@@ -1,0 +1,8 @@
+2026-12-05 07:03:51.290 +01:00 [INF] HTTP 201 - User Utilisateur created by Anonyme
+2026-12-05 07:04:01.925 +01:00 [WRN] HTTP 401 - Unauthorized : GET /api/Users
+2026-12-05 07:05:08.586 +01:00 [INF] HTTP 200 - Bid Collection read by Admin
+2026-12-05 07:09:09.335 +01:00 [INF] HTTP 200 - User Collection read by Admin
+2026-12-05 09:07:21.160 +01:00 [INF] HTTP 200 - Bid Collection read by Admin
+2026-12-05 09:08:01.995 +01:00 [INF] HTTP 201 - Bid 2 created by Admin
+2026-12-05 13:48:33.024 +01:00 [WRN] HTTP 401 - Unauthorized : GET /api/RuleNames
+2026-12-05 13:49:37.109 +01:00 [INF] HTTP 200 - Rating Collection read by Admin
