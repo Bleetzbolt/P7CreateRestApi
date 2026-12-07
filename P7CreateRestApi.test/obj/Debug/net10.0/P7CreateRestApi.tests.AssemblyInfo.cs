@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("P7CreateRestApi.tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b041877cda0eabbcf22d1ac131e4ef38715dfec9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e2fd5be6db711706944f343c17fcfda38c3c7c2")]
 [assembly: System.Reflection.AssemblyProductAttribute("P7CreateRestApi.tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("P7CreateRestApi.tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
